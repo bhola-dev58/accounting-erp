@@ -1,76 +1,126 @@
-# College Accounting ERP Project
+# College Accounting ERP
 
-A simple web-based Accounting ERP built with Core PHP and MySQL, similar to Tally.
+![Dashboard](erp_dashboard_screen.png)
 
-## Tech Stack
-- **Backend:** Core PHP (v7.4+)
-- **Database:** MySQL
-- **Frontend:** HTML, CSS, Bootstrap 5
-- **Server:** Apache (XAMPP)
+A comprehensive, web-based Accounting ERP system designed for Colleges and Small Businesses. Built with **Core PHP**, **MySQL**, and **Bootstrap 5**, it offers a double-entry bookkeeping system similar to Tally ERP 9, featuring Ledger Management, Voucher Entries, and real-time Financial Reports.
 
-## Prerequisites
-- XAMPP installed.
-- MySQL Port: **3306** (Default).
-- PID: **10284** (As noted in requirements, ensure no conflicts).
+---
 
-## Installation Guide
+## 🚀 Key Features
 
-### 1. Setup Folder
-- Copy the `Accounting_ERP` folder to `htdocs` in your XAMPP installation directory.
-- Path: `C:\xampp\htdocs\Accounting_ERP`
+*   **Multi-Company Support**: Manage accounts for multiple organizations under a single user.
+*   **Double-Entry Accounting**: Strict validation ensuring Total Debit equals Total Credit.
+*   **Comprehensive Masters**: Create Account Groups and Ledgers with detailed tax/contact info.
+*   **Voucher Management**: Support for Payment, Receipt, Contra, and Journal types.
+*   **Financial Reports**: Instant Trial Balance, Profit & Loss, Balance Sheet, and Ledger Statements.
+*   **Modern UI**: Responsive dashboard and forms built with Bootstrap 5.
 
-### 2. Database Setup
-1. Open **phpMyAdmin** (http://localhost/phpmyadmin).
-2. Create a new database named `accounting_erp`.
-3. Import the file `database.sql` located in the project root.
-   - This will create all necessary tables.
+---
 
-### 3. Database Configuration
-- Open `config/db.php` and verify credentials:
-  ```php
-  $host = 'localhost';
-  $db_name = 'accounting_erp';
-  $username = 'root';
-  $password = ''; // Set if your MySQL has a password
-  $port = 3306;
-  ```
+## 📸 Screenshots
 
-### 4. Running the Project
-- Open your browser and go to:
-  [http://localhost/Accounting_ERP/](http://localhost/Accounting_ERP/)
+### Login & Security
+Secure user authentication with bcrypt password hashing.
 
-## How to Use
+![Login Screen](erp_login_screen.png)
 
-1. **Register**: Create a new user account.
-2. **Login**: Use your credentials.
-3. **Create Company**: Set up a company (Financial Year, Currency).
-4. **Dashboard**: Visible after selecting a company.
-5. **Masters**:
-   - Go to **Masters > Account Groups** to view/manage groups (Predefined groups included).
-   - Go to **Masters > Ledgers** to create ledgers (e.g., 'Cash', 'Office Expenses', 'Sales').
-6. **Vouchers**:
-   - Go to **Vouchers > Create Voucher**.
-   - Enter Date, Narration, Type.
-   - Add Debit/Credit rows. Total must match.
-7. **Reports**:
-   - View Trial Balance, Ledger Statements, P&L, and Balance Sheet.
+### Master Data: Detailed Ledgers
+Capture address, tax (GSTIN/PAN), and credit limits for every ledger.
 
-## Sample Data
-- Default Account Groups are created automatically when you create a new Company.
-- You can manually create Ledgers and Vouchers to test.
+![Ledger Form](erp_ledger_form.png)
 
-## Project Structure
-- `config/`: DB Connections.
-- `includes/`: Header, footer, auth logic.
-- `assets/`: CSS/JS.
-- `*.php`: Key modules (index, companies, vouchers, reports).
+### Transaction Entry: Vouchers
+Dynamic grid interface for complex multi-line journal entries with validation.
 
-## Developer Notes
-- **Security:** Passwords are hashed using `password_hash()`.
-- **Validation:** Double-entry system validation is enforced.
-- **UI:** Responsive Bootstrap 5 layout.
+![Voucher Entry](erp_voucher_entry.png)
 
+---
 
-## Test user
-Username:testuser
-password:password123
+## 🛠️ Tech Stack
+
+*   **Backend**: PHP (PDO for Database Interaction)
+*   **Frontend**: HTML5, Bootstrap 5, Vanilla JS
+*   **Database**: MySQL 8.0
+*   **Server**: Apache (via XAMPP or LAMP)
+
+---
+
+## 📥 Installation (Local XAMPP)
+
+1.  **Clone/Download**: Copy this folder to `C:\xampp\htdocs\Accounting_ERP`.
+2.  **Database**:
+    *   Open phpMyAdmin (`http://localhost/phpmyadmin`).
+    *   Create a database named `accounting_erp`.
+    *   Import `database.sql` to set up tables.
+    *   (Optional) Import `dummy_data.sql` for sample data.
+3.  **Config**: Ensure `config/db.php` matches your local MySQL settings (usually root with no password).
+4.  **Run**: Visit `http://localhost/Accounting_ERP/`.
+
+**Test Credentials:**
+*   **User:** `testuser`
+*   **Password:** `password123`
+*(Note: If testing on a fresh install, please Register a new user).*
+
+---
+
+## ☁️ Deployment Guide (GitHub & Azure)
+
+To deploy this project to an Azure Virtual Machine, follow this professional workflow.
+
+### Phase 1: GitHub Setup
+1.  **Secure Config**: Create a `.gitignore` file to hide sensitive passwords:
+    ```text
+    config/db_production.php
+    .vscode
+    ```
+2.  **Push Code**:
+    ```bash
+    git init
+    git commit -m "Initial commit"
+    git remote add origin <your-repo-url>
+    git push -u origin main
+    ```
+
+### Phase 2: Azure Server Setup
+1.  **Connect**: `ssh myVM@<your-ip>`
+2.  **Install LAMP**:
+    ```bash
+    sudo apt update
+    sudo apt install apache2 php libapache2-mod-php php-mysql unzip git
+    ```
+3.  **Clone Code**:
+    ```bash
+    cd /var/www/html
+    sudo git clone <your-repo-url> .
+    ```
+4.  **Configure Live DB**: Create `config/db.php` **manually** on the server with your secure Azure MySQL password.
+5.  **Import DB**:
+    ```bash
+    sudo mysql -u root -p accounting_erp < database.sql
+    ```
+
+*For detailed step-by-step commands, please read [GITHUB_GUIDE.md](GITHUB_GUIDE.md).*
+
+---
+
+## 🔄 User Workflows
+
+### 1. Initial Setup
+*   **Register** a new admin account.
+*   **Create Company**: Define your Financial Year (e.g., 1-Apr to 31-Mar).
+
+### 2. Master Creation
+*   **Groups**: Create sub-groups under Assets, Liabilities, Income, or Expenses.
+*   **Ledgers**: Create accounts like "HDFC Bank", "Office Rent", "Consulting Income".
+    *   *Tip: Add Opening Balances if migrating from another system.*
+
+### 3. Recording Transactions
+*   Navigate to **Vouchers**.
+*   Select Type (Payment/Receipt/Journal).
+*   Add **Dr** line for the receiving account (e.g., Rent).
+*   Add **Cr** line for the giving account (e.g., Bank).
+*   Ensure totals match and Save.
+
+### 4. Viewing Reports
+*   Go to **Reports > Trial Balance** to see a summary of all accounts.
+*   Drill down into **Ledger Statement** to see individual transactions for any account.
