@@ -1,6 +1,6 @@
 # College Accounting ERP
 
-![Dashboard](erp_dashboard_screen.png)
+![Dashboard](https://github.com/bhola-dev58/accounting-erp/blob/main/assets/images/Screenshot%202025-12-08%20054321.png?raw=true)
 
 A comprehensive, web-based Accounting ERP system designed for Colleges and Small Businesses. Built with **Core PHP**, **MySQL**, and **Bootstrap 5**, it offers a double-entry bookkeeping system similar to Tally ERP 9, featuring Ledger Management, Voucher Entries, and real-time Financial Reports.
 
@@ -22,17 +22,20 @@ A comprehensive, web-based Accounting ERP system designed for Colleges and Small
 ### Login & Security
 Secure user authentication with bcrypt password hashing.
 
-![Login Screen](erp_login_screen.png)
+![Login Screen](https://github.com/bhola-dev58/accounting-erp/blob/main/assets/images/Screenshot%202025-12-08%20054202.png?raw=true)
 
 ### Master Data: Detailed Ledgers
 Capture address, tax (GSTIN/PAN), and credit limits for every ledger.
 
-![Ledger Form](erp_ledger_form.png)
+![Ledger Form](https://github.com/bhola-dev58/accounting-erp/blob/main/assets/images/Screenshot%202025-12-08%20054403.png?raw=true)
 
 ### Transaction Entry: Vouchers
 Dynamic grid interface for complex multi-line journal entries with validation.
 
-![Voucher Entry](erp_voucher_entry.png)
+![Voucher Entry](https://github.com/bhola-dev58/accounting-erp/blob/main/assets/images/Screenshot%202025-12-08%20054433.png?raw=true)
+
+### Trial Balance
+![Trial Balance](https://github.com/bhola-dev58/accounting-erp/blob/main/assets/images/Screenshot%202025-12-08%20054459.png?raw=true)
 
 ---
 
